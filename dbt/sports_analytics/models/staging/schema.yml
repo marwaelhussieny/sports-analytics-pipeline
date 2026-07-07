@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: teams
+        description: "Raw team payloads from football-data.org, one row per team per fetch run"
+      - name: matches
+        description: "Raw match payloads from football-data.org, one row per match per fetch run"
+
+models:
+  - name: stg_teams
+    description: "Flattened team records, one row per team per fetch — feeds the SCD Type 2 snapshot"
+    columns:
+      - name: team_id
+        tests:
+          - not_null
+      - name: team_name
+        tests:
+          - not_null
+      - name: fetched_at
+        tests:
+          - not_null
+
+  - name: stg_matches
+    description: "Flattened match records, one row per match per fetch — deduped downstream for incremental loading"
+    columns:
+      - name: match_id
+        tests:
+          - not_null
+      - name: home_team_id
+        tests:
+          - not_null
+      - name: away_team_id
+        tests:
+          - not_null
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['SCHEDULED', 'TIMED', 'IN_PLAY', 'PAUSED', 'FINISHED', 'SUSPENDED', 'POSTPONED', 'CANCELLED', 'AWARDED']

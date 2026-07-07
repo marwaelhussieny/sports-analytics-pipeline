@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: match_results
+    description: "Match results enriched with current team attributes — dashboard-ready"
+    columns:
+      - name: match_id
+        tests:
+          - unique
+          - not_null
+      - name: home_team_id
+        tests:
+          - not_null
+      - name: away_team_id
+        tests:
+          - not_null
+
+snapshots:
+  - name: teams_snapshot
+    description: "SCD Type 2 history of team attributes (name, venue, colors) over time"
+    columns:
+      - name: team_id
+        tests:
+          - not_null
